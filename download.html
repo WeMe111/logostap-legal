@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>로고스 탭 다운로드 · Download LogosTap</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 480px; margin: 0 auto; padding: 48px 16px; color: #222; line-height: 1.6; text-align: center; }
+    h1 { font-size: 24px; margin: 0 0 8px; }
+    p { font-size: 15px; color: #555; margin: 8px 0 28px; }
+    .store { display: block; margin: 12px auto; padding: 14px 16px; border-radius: 14px; font-size: 16px; font-weight: 600; text-decoration: none; background: #FFC200; color: #222; }
+    .store.disabled { background: #eee; color: #999; pointer-events: none; }
+    .note { font-size: 13px; color: #888; }
+  </style>
+</head>
+<body>
+  <h1 data-ko="로고스 탭" data-en="LogosTap">로고스 탭</h1>
+  <p data-ko="설교를 AI가 자동으로 정리해 드립니다" data-en="AI organizes your sermon notes for you">설교를 AI가 자동으로 정리해 드립니다</p>
+
+  <a id="android" class="store" href="https://play.google.com/store/apps/details?id=com.weme.logostap">Google Play</a>
+  <a id="ios" class="store" href="#">App Store</a>
+  <p id="ios-note" class="note" data-ko="App Store 출시 준비 중입니다." data-en="Coming soon to the App Store."></p>
+
+  <script>
+    // 초대 메시지의 다운로드 링크. 기기에 맞는 스토어로 보낸다.
+    // App Store 에 출시되면 IOS_URL 만 채우면 된다 (앱 업데이트 불필요).
+    var IOS_URL = '';
+    var ANDROID_URL = 'https://play.google.com/store/apps/details?id=com.weme.logostap';
+
+    var lang = (navigator.language || 'ko').slice(0, 2) === 'ko' ? 'ko' : 'en';
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-ko]').forEach(function (el) { el.textContent = el.getAttribute('data-' + lang); });
+
+    var ios = document.getElementById('ios');
+    var iosNote = document.getElementById('ios-note');
+    if (IOS_URL) { ios.href = IOS_URL; iosNote.style.display = 'none'; }
+    else { ios.classList.add('disabled'); }
+
+    var ua = navigator.userAgent || '';
+    var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (/Android/.test(ua)) location.replace(ANDROID_URL);
+    else if (isIOS && IOS_URL) location.replace(IOS_URL);
+  </script>
+</body>
+</html>
