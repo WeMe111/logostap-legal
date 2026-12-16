@@ -9,7 +9,7 @@
   <meta property="og:image" content="https://logostap.app/img/icon.png" />
   <meta name="robots" content="noindex" />
   <script>
-    // 짧은 초대 링크: logostap.app/p?ABC123 → 초대 페이지(join.html)
+    // 짧은 초대 링크: logostap.app/pray?ABC123 → 초대 페이지(join.html)
     var code = (/^\?([A-Za-z0-9]{6})(?![A-Za-z0-9])/.exec(location.search) || [])[1] || '';
     location.replace('/join.html?type=prayer&code=' + code);
   </script>
