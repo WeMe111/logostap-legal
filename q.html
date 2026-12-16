@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>소그룹 QT 초대 · QT Group Invite · LogosTap</title>
+  <meta property="og:title" content="소그룹 QT 초대 · QT Group Invite" />
+  <meta property="og:description" content="로고스탭 앱에서 참여하기 · Join in the LogosTap app" />
+  <meta property="og:image" content="https://logostap.app/img/icon.png" />
+  <meta name="robots" content="noindex" />
+  <script>
+    // 짧은 초대 링크: logostap.app/q?ABC123 → 초대 페이지(join.html)
+    var code = (/^\?([A-Za-z0-9]{6})(?![A-Za-z0-9])/.exec(location.search) || [])[1] || '';
+    location.replace('/join.html?type=qt&code=' + code);
+  </script>
+</head>
+<body></body>
+</html>
