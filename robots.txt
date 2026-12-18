@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://logostap.app/sitemap.xml
