@@ -218,7 +218,7 @@
         <ol>
           <li data-i="0"><div class="day"><span lang="ko">주일</span><span lang="en">Sunday</span></div><h3><span lang="ko">누르고, 그냥 들으세요</span><span lang="en">Tap once, then listen</span></h3><p lang="ko">설교가 시작되면 녹음 버튼을 누르세요. 화면을 꺼도 녹음은 계속됩니다.</p><p lang="en">Tap record when the sermon starts. It keeps recording with the screen off.</p>
             <div class="phone inline"><div class="screen"><div class="s on"><img lang="ko" src="img/ko/rec.webp" width="720" height="1564" alt="설교를 녹음하고 있는 화면" loading="lazy" /><img lang="en" src="img/en/rec.webp" width="720" height="1564" alt="Recording a sermon" loading="lazy" /></div></div></div></li>
-          <li data-i="1"><div class="day"><span lang="ko">주일 저녁</span><span lang="en">Sunday night</span></div><h3><span lang="ko">못 간 예배는 유튜브 주소로</span><span lang="en">Missed it? Paste the link</span></h3><p lang="ko">자막이 있는 설교 영상이면 주소만 붙여 넣으세요. 노트로 정리해 드려요.</p><p lang="ko">녹취록도 부분별로 나뉘고, 파란 시간을 누르면 영상의 그 자리가 열립니다.</p><p lang="en">If the sermon video has captions, just paste its link and you’ll get notes from it.</p><p lang="en">The transcript is split into parts too. Tap a blue time to open the video right there.</p><p class="soon"><span lang="ko">다음 업데이트에 들어갑니다</span><span lang="en">Coming in the next update</span></p>
+          <li data-i="1"><div class="day"><span lang="ko">주일 저녁</span><span lang="en">Sunday night</span></div><h3><span lang="ko">못 간 예배는 유튜브 주소로</span><span lang="en">Missed it? Paste the link</span></h3><p lang="ko">자막이 있는 설교 영상이면 주소만 붙여 넣으세요. 노트로 정리해 드려요.</p><p lang="ko">녹취록도 부분별로 나뉘고, 파란 시간을 누르면 영상의 그 자리가 열립니다.</p><p lang="en">If the sermon video has captions, just paste its link and you’ll get notes from it.</p><p lang="en">The transcript is split into parts too. Tap a blue time to open the video right there.</p>
             <div class="phone inline"><div class="screen"><div class="s on"><img lang="ko" src="img/ko/times.webp" width="720" height="1564" alt="유튜브 설교 녹취록을 부분별로 나눈 화면" loading="lazy" /><img lang="en" src="img/en/times.webp" width="720" height="1564" alt="A YouTube sermon transcript split into parts" loading="lazy" /></div></div></div></li>
           <li data-i="2"><div class="day"><span lang="ko">월요일</span><span lang="en">Monday</span></div><h3><span lang="ko">들은 말씀이 내 묵상으로</span><span lang="en">Make it your own</span></h3><p lang="ko">QT 일지에 묵상과 적용, 기도를 적습니다. 항목 이름과 순서는 쓰던 방식대로 바꿀 수 있어요.</p><p lang="en">Write your reflection, application and prayer in the quiet time journal. Rename and reorder the sections to fit how you already do it.</p>
             <div class="phone inline"><div class="screen"><div class="s on"><img lang="ko" src="img/ko/qt.webp" width="720" height="1564" alt="묵상과 적용, 기도를 적은 QT 화면" loading="lazy" /><img lang="en" src="img/en/qt.webp" width="720" height="1564" alt="A quiet time entry with reflection, application and prayer" loading="lazy" /></div></div></div></li>
@@ -236,7 +236,6 @@
         <div class="t-text">
           <h2><span lang="ko">“은혜가 돼요”를<br />표정 하나로</span><span lang="en">“This blessed me,”<br />in a single tap</span></h2>
           <p><span lang="ko">QT 그룹에서는 서로의 묵상을 읽고 표정으로 답합니다. 길게 누르면 누가 남겼는지도 볼 수 있어요. 초대는 짧은 주소 하나면 됩니다.</span><span lang="en">In a quiet time group you read each other’s reflections and answer with a reaction. Press and hold to see who left it. One short link is all it takes to invite someone.</span></p>
-          <p class="soon"><span lang="ko">다음 업데이트에 들어갑니다</span><span lang="en">Coming in the next update</span></p>
           <button type="button" class="btn ghost" id="replay"><span lang="ko">다시 보기</span><span lang="en">Play again</span></button>
         </div>
         <div class="t-phone">
@@ -308,8 +307,16 @@
 
     var still = matchMedia('(prefers-reduced-motion: reduce)');
     // 휴대폰 속 화면을 i 번째로 바꾼다 (형광펜이 훑고 지나가는 움직임은 CSS)
+    // 그 화면의 이미지를 아직 받지 못했으면(느린 인터넷) 다 받은 뒤에 바꾼다. 빈 화면이 보이지 않게
     function show(phone, i) {
       var all = phone.querySelectorAll('.s'), now = phone.querySelector('.s.on');
+      phone.want = i;
+      var img = [].filter.call(all[i].querySelectorAll('img'), function (m) { return getComputedStyle(m).display !== 'none'; })[0];
+      if (img && !img.complete) {
+        img.loading = 'eager';
+        img.addEventListener('load', function () { if (phone.want === i) show(phone, i); }, { once: true });
+        return;
+      }
       if (all[i] === now) return;
       all.forEach(function (s) { s.classList.remove('was'); });
       now.classList.remove('on'); now.classList.add('was');
